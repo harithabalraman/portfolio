@@ -1,0 +1,357 @@
+.dashboard-page {
+  min-height: 100vh;
+  color: var(--ink);
+}
+
+.dashboard-header {
+  display: flex;
+  width: min(1120px, calc(100% - 48px));
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.dashboard-brand {
+  display: grid;
+  gap: 4px;
+  font: 700 14px "Cascadia Code", Consolas, monospace;
+}
+
+.dashboard-brand > span {
+  color: var(--accent-bright);
+}
+
+.dashboard-brand small {
+  color: var(--muted);
+  font: 9px "Cascadia Code", Consolas, monospace;
+  letter-spacing: .12em;
+}
+
+.dashboard-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dashboard-nav a:hover,
+.dashboard-nav button:hover,
+.dashboard-actions a:hover,
+.dashboard-back:hover,
+.dashboard-cancel:hover {
+  color: var(--accent-bright);
+}
+
+.dashboard-nav form {
+  margin: 0;
+}
+
+.dashboard-nav button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.dashboard-wrap {
+  width: min(1000px, calc(100% - 40px));
+  margin: 46px auto 80px;
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.dashboard-eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent-bright);
+  font: 700 10px "Cascadia Code", Consolas, monospace;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.dashboard-page h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.1;
+}
+
+.dashboard-intro {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.dashboard-panel,
+.dashboard-card {
+  border: 1px solid rgba(215, 139, 43, .2);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(43, 29, 15, .92), rgba(15, 13, 10, .97));
+}
+
+.dashboard-panel {
+  padding: 26px;
+}
+
+.profile-shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.profile-shortcut h2,
+.dashboard-card h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.profile-shortcut p:not(.dashboard-eyebrow),
+.dashboard-card p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dashboard-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dashboard-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+}
+
+.dashboard-card > a,
+.dashboard-actions a {
+  flex: 0 0 auto;
+  color: var(--accent-bright);
+  font-size: 12px;
+}
+
+.dashboard-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  border: 1px solid rgba(215, 139, 43, .45);
+  background: linear-gradient(110deg, #a75c1a, #d9872f 55%, #edb14e);
+  color: #180f06;
+  cursor: pointer;
+  font: 650 12px "Cascadia Code", Consolas, monospace;
+  text-align: center;
+}
+
+.dashboard-button:hover {
+  filter: brightness(1.08);
+}
+
+.dashboard-list {
+  display: grid;
+  gap: 10px;
+}
+
+.dashboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dashboard-actions .delete-link,
+.danger-button {
+  color: #ff9a76;
+}
+
+.dashboard-back,
+.dashboard-cancel {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dashboard-form {
+  margin-top: 20px;
+}
+
+.dashboard-form p {
+  margin: 0 0 17px;
+}
+
+.dashboard-form label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.dashboard-field,
+.dashboard-form input:not([type="checkbox"]),
+.dashboard-form textarea,
+.dashboard-form select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(215, 139, 43, .24);
+  border-radius: 7px;
+  background: rgba(5, 5, 5, .45);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dashboard-form textarea {
+  resize: vertical;
+}
+
+.dashboard-form input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent-bright);
+}
+
+.dashboard-form .checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dashboard-form .checkbox-field label {
+  margin: 0;
+}
+
+.dashboard-form .checkbox-field input {
+  order: -1;
+}
+
+.dashboard-form small,
+.dashboard-form .helptext {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.dashboard-form ul.errorlist,
+.form-errors {
+  margin: 6px 0 0;
+  color: #ff9a76;
+  font-size: 12px;
+}
+
+.dashboard-form .dashboard-actions {
+  margin-top: 24px;
+}
+
+.dashboard-cancel {
+  margin: 0;
+}
+
+.login-panel,
+.delete-panel {
+  width: min(520px, 100%);
+  margin: 50px auto 0;
+}
+
+.login-panel .dashboard-button {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.dashboard-messages {
+  margin-bottom: 18px;
+}
+
+.dashboard-message {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(215, 139, 43, .35);
+  color: var(--accent-bright);
+  font-size: 13px;
+}
+
+.theme-light .dashboard-panel,
+.theme-light .dashboard-card {
+  border-color: rgba(130, 79, 27, .2);
+  background: linear-gradient(135deg, #fffaf2, #f1e4cf);
+  box-shadow: 0 12px 28px rgba(80, 51, 22, .06);
+}
+
+.theme-light .dashboard-page h1,
+.theme-light .profile-shortcut h2,
+.theme-light .dashboard-card h2,
+.theme-light .dashboard-form label {
+  color: #2b241c;
+}
+
+.theme-light .dashboard-field,
+.theme-light .dashboard-form input:not([type="checkbox"]),
+.theme-light .dashboard-form textarea,
+.theme-light .dashboard-form select {
+  border-color: rgba(130, 79, 27, .24);
+  background: rgba(255, 255, 255, .76);
+  color: #2b241c;
+}
+
+@media (max-width: 650px) {
+  .dashboard-header {
+    width: calc(100% - 32px);
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px 0;
+  }
+
+  .dashboard-nav {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .dashboard-wrap {
+    width: calc(100% - 32px);
+    margin-top: 30px;
+  }
+
+  .dashboard-heading,
+  .profile-shortcut {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-panel {
+    padding: 20px;
+  }
+
+  .dashboard-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

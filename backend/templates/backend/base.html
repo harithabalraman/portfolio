@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>{% block title %}Portfolio dashboard{% endblock %}</title>
+  <script src="{% static 'myapp/js/theme.js' %}?v=dashboard-1"></script>
+  <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}?v=dashboard-1">
+  <link rel="stylesheet" href="{% static 'backend/css/dashboard.css' %}?v=1">
+</head>
+<body class="dashboard-page">
+  <header class="dashboard-header">
+    <a class="dashboard-brand" href="{% url 'dashboard' %}">
+      <span>HARITHA.DEV</span>
+      <small>CONTENT STUDIO</small>
+    </a>
+    <nav class="dashboard-nav" aria-label="Dashboard navigation">
+      <a href="{% url 'home' %}">View portfolio <span aria-hidden="true">↗</span></a>
+      <a href="{% url 'dashboard_profile' %}">Site details</a>
+    </nav>
+  </header>
+
+  <main class="dashboard-wrap">
+    {% if messages %}
+      <div class="dashboard-messages" aria-live="polite">
+        {% for message in messages %}
+          <p class="dashboard-message">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

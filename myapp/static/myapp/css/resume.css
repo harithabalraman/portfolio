@@ -1,0 +1,229 @@
+body.resume-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 45%, rgba(119, 68, 20, .16), var(--bg) 70%);
+}
+
+.resume-page .site-header {
+  height: 66px;
+  background: rgba(8, 8, 8, .75);
+}
+
+.resume-page .brand {
+  font-size: 15px;
+  letter-spacing: .01em;
+}
+
+.resume-page .brand-mark {
+  display: none;
+}
+
+.resume-page .nav-links {
+  gap: clamp(12px, 2vw, 27px);
+  font-size: 12px;
+}
+
+.resume-page .nav-links a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.resume-page .nav-contact {
+  padding: 9px 20px;
+  border: 1px solid rgba(215, 139, 43, .48);
+  background: linear-gradient(110deg, #a75c1a, #d9872f 55%, #edb14e);
+  color: #180f06;
+  font-weight: 700;
+}
+
+.resume-main {
+  min-height: calc(100vh - 66px);
+  padding: 0 0 44px;
+}
+
+.resume-title {
+  margin: 0;
+  padding-top: 0;
+  font-size: clamp(36px, 5vw, 44px);
+  line-height: 1.25;
+  letter-spacing: -.05em;
+}
+
+.resume-title span {
+  background: linear-gradient(100deg, #a75c1a, #d9872f 55%, #edb14e);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.resume-profile {
+  position: relative;
+  width: min(580px, 100%);
+  margin: 48px auto 0;
+  padding: 40px;
+  border: 1px solid rgba(215, 139, 43, .42);
+  border-radius: 21px;
+  background: linear-gradient(135deg, rgba(43, 29, 15, .95), rgba(15, 13, 10, .97));
+  animation: resume-card-glow 3.2s ease-in-out infinite;
+}
+
+html.theme-light .resume-page {
+  background: radial-gradient(ellipse at 50% 45%, rgba(215, 139, 43, .15), #f4efe7 70%);
+  color: #2b241c;
+}
+
+html.theme-light .resume-profile {
+  border-color: rgba(130, 79, 27, .28);
+  background: linear-gradient(135deg, rgba(255, 250, 242, .98), rgba(241, 228, 207, .95));
+}
+
+html.theme-light .detail-card {
+  border-color: rgba(130, 79, 27, .2);
+  background: linear-gradient(135deg, rgba(255, 250, 242, .95), rgba(245, 234, 216, .9));
+}
+
+html.theme-light .detail-card dd {
+  color: #34291e;
+}
+
+html.theme-light .resume-avatar {
+  background: linear-gradient(145deg, #edb14e, #c77b2b);
+  color: #2b241c;
+}
+
+@keyframes resume-card-glow {
+  0%, 100% {
+    border-color: rgba(215, 139, 43, .38);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .2), 0 0 18px rgba(215, 139, 43, .14);
+  }
+  50% {
+    border-color: rgba(237, 177, 78, .72);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .2), 0 0 38px rgba(215, 139, 43, .3), inset 0 0 18px rgba(237, 177, 78, .06);
+  }
+}
+
+.resume-avatar {
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 21px;
+  border: 3px solid rgba(215, 139, 43, .5);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #6c421e, #24190f);
+  box-shadow: 0 0 28px rgba(215, 139, 43, .24);
+  color: #f3dfbf;
+  font-size: 40px;
+  font-weight: 750;
+}
+
+.resume-profile h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -.035em;
+}
+
+.resume-role {
+  margin: 9px 0 27px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.resume-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.detail-card {
+  min-width: 0;
+  min-height: 76px;
+  padding: 13px 15px;
+  border: 1px solid rgba(215, 139, 43, .2);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(43, 29, 15, .75), rgba(15, 13, 10, .8));
+}
+
+.detail-card dt {
+  margin-bottom: 8px;
+  color: #c29252;
+  font-size: 11px;
+}
+
+.detail-card dd {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #f2f0eb;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.detail-card dd a:hover {
+  color: #edb14e;
+}
+
+.detail-card .available {
+  color: #edb14e;
+}
+
+.resume-download {
+  min-width: 190px;
+  min-height: 52px;
+  margin-top: 32px;
+  background: linear-gradient(110deg, #a75c1a, #d9872f 55%, #edb14e);
+  color: #180f06;
+  font-size: 14px;
+}
+
+.resume-download:hover {
+  background: linear-gradient(110deg, #bd6b20, #e59b3d 55%, #f3c263);
+}
+
+.resume-upload-note {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1050px) {
+  .resume-page .nav-links {
+    gap: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .resume-page .site-header {
+    height: 70px;
+  }
+
+  .resume-main {
+    min-height: calc(100vh - 70px);
+    padding-bottom: 30px;
+  }
+
+  .resume-title {
+    padding-top: 10px;
+  }
+
+  .resume-profile {
+    margin-top: 28px;
+    padding: 28px 20px;
+  }
+
+  .resume-role {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .detail-card {
+    padding: 12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-profile {
+    animation: none;
+    border-color: rgba(237, 177, 78, .65);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .2), 0 0 24px rgba(215, 139, 43, .2);
+  }
+}

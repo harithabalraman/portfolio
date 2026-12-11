@@ -1,0 +1,34 @@
+{% extends "backend/base.html" %}
+
+{% block title %}Dashboard · Portfolio{% endblock %}
+
+{% block content %}
+  <div class="dashboard-heading">
+    <div>
+      <p class="dashboard-eyebrow">Welcome, {{ request.user.get_username }}</p>
+      <h1>Portfolio dashboard</h1>
+      <p class="dashboard-intro">Manage the details and sections displayed on your site.</p>
+    </div>
+  </div>
+
+  <section class="dashboard-panel profile-shortcut">
+    <div>
+      <p class="dashboard-eyebrow">Site profile</p>
+      <h2>{{ profile.full_name }}</h2>
+      <p>Edit your hero, about, contact links, and footer details.</p>
+    </div>
+    <a class="dashboard-button" href="{% url 'dashboard_profile' %}">Edit site details</a>
+  </section>
+
+  <section class="dashboard-sections" aria-label="Editable portfolio sections">
+    {% for section in sections %}
+      <article class="dashboard-card">
+        <div>
+          <h2>{{ section.title }}</h2>
+          <p>{{ section.count }} item{{ section.count|pluralize }}</p>
+        </div>
+        <a href="{% url 'dashboard_section' section=section.slug %}">Manage <span aria-hidden="true">→</span></a>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}

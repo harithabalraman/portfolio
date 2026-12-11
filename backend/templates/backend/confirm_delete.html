@@ -1,0 +1,17 @@
+{% extends "backend/base.html" %}
+
+{% block title %}{{ title }} · Portfolio dashboard{% endblock %}
+
+{% block content %}
+  <section class="dashboard-panel delete-panel">
+    <a class="dashboard-back" href="{{ cancel_url }}">← Back</a>
+    <p class="dashboard-eyebrow">Please confirm</p>
+    <h1>{{ title }}</h1>
+    <p>Delete <strong>{{ item }}</strong>? This cannot be undone.</p>
+    <form method="post" class="dashboard-actions">
+      {% csrf_token %}
+      <button class="dashboard-button danger-button" type="submit">Delete</button>
+      <a class="dashboard-cancel" href="{{ cancel_url }}">Cancel</a>
+    </form>
+  </section>
+{% endblock %}

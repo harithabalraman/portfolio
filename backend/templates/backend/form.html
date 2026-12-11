@@ -1,0 +1,27 @@
+{% extends "backend/base.html" %}
+
+{% block title %}{{ title }} · Portfolio dashboard{% endblock %}
+
+{% block content %}
+  <section class="dashboard-panel editor-panel">
+    <a class="dashboard-back" href="{{ cancel_url }}">← Back</a>
+    <p class="dashboard-eyebrow">Portfolio editor</p>
+    <h1>{{ title }}</h1>
+    <form method="post" enctype="multipart/form-data" class="dashboard-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <p class="{% if field.field.widget.input_type == 'checkbox' %}checkbox-field{% endif %}">
+          {{ field.label_tag }}
+          {{ field }}
+          {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+          {{ field.errors }}
+        </p>
+      {% endfor %}
+      <div class="dashboard-actions">
+        <button class="dashboard-button" type="submit">Save changes</button>
+        <a class="dashboard-cancel" href="{{ cancel_url }}">Cancel</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Resume and contact information for {{ profile.full_name }}, {{ profile.role }}.">
+  <title>My Resume — {{ profile.full_name }}</title>
+  <script src="{% static 'myapp/js/theme.js' %}?v=lamp-4"></script>
+  <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}?v=lamp-6">
+  <link rel="stylesheet" href="{% static 'myapp/css/resume.css' %}?v=lamp-4">
+</head>
+<body class="resume-page">
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="{% url 'home' %}#home" aria-label="{{ profile.full_name }}, home">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>{{ profile.brand_name }}</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="primary-navigation">
+        <a href="{% url 'home' %}#home">Home</a>
+        <a href="{% url 'home' %}#about">About</a>
+        <a href="{% url 'home' %}#skills">Skills</a>
+        <a href="{% url 'home' %}#projects">Projects</a>
+        <a href="{% url 'home' %}#experience">Experience</a>
+        <a href="{% url 'home' %}#education">Education</a>
+        <a href="{% url 'home' %}#certifications">Certifications</a>
+        <a href="{% url 'resume' %}" aria-current="page">Resume</a>
+        <a class="nav-contact" href="{% url 'home' %}#contact">Contact</a>
+      </div>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Pull lamp to switch to light theme">
+      <svg class="lamp-illustration" viewBox="0 0 160 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="lamp-shade-gradient" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#39485d"></stop>
+              <stop offset="1" stop-color="#172233"></stop>
+            </linearGradient>
+            <linearGradient id="lamp-pull-gradient" x1="0" x2="1">
+              <stop offset="0" stop-color="#a75c1a"></stop>
+              <stop offset=".55" stop-color="#edb14e"></stop>
+              <stop offset="1" stop-color="#b66c20"></stop>
+            </linearGradient>
+          </defs>
+          <path class="lamp-wire" d="M80 0v60"></path>
+          <rect class="lamp-cap" x="62" y="58" width="36" height="19" rx="7"></rect>
+          <path class="lamp-shade" d="M54 76h52l48 72q-74 25-148 0z"></path>
+          <path class="lamp-rim" d="M7 147q73 22 146 0"></path>
+          <ellipse class="lamp-glow" cx="80" cy="158" rx="65" ry="25"></ellipse>
+          <path class="lamp-chain" d="M127 149v82"></path>
+          <path class="lamp-pull" d="m122 232 10 2 4 25q-8 7-16 0z"></path>
+          <circle class="lamp-pull-end" cx="127" cy="263" r="5"></circle>
+      </svg>
+    </button>
+  </header>
+
+  <main class="resume-main">
+    <div class="wrap">
+      <h1 class="resume-title">My <span>Resume</span></h1>
+      <section class="resume-profile" aria-labelledby="profile-name">
+        <div class="resume-avatar" aria-hidden="true">{{ profile.full_name|first|upper }}</div>
+        <h2 id="profile-name">{{ profile.full_name }}</h2>
+        <p class="resume-role">{{ profile.role }} · {{ profile.qualification }}</p>
+
+        <dl class="resume-details">
+          <div class="detail-card">
+            <dt>Email</dt>
+            <dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd>
+          </div>
+          <div class="detail-card">
+            <dt>Location</dt>
+            <dd>{{ profile.location }}</dd>
+          </div>
+          <div class="detail-card">
+            <dt>Qualification</dt>
+            <dd>{{ profile.qualification }}</dd>
+          </div>
+          <div class="detail-card">
+            <dt>Status</dt>
+            <dd class="available">{{ profile.availability }} <span aria-hidden="true">✓</span></dd>
+          </div>
+        </dl>
+
+        {% if resume_document %}
+          <a class="button resume-download" href="{% url 'resume_pdf' %}" download="{{ profile.full_name|slugify }}_resume.pdf">
+            <span aria-hidden="true">↓</span> Resume
+          </a>
+        {% else %}
+          <p class="resume-upload-note">A resume PDF is not available yet.</p>
+        {% endif %}
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-navigation");
+
+    function closeNavigation() {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      navigation.classList.remove("is-open");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const open = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!open));
+      menuToggle.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
+      navigation.classList.toggle("is-open", !open);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) closeNavigation();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        closeNavigation();
+        menuToggle.focus();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "backend/base.html" %}
+
+{% block title %}{{ title }} · Portfolio dashboard{% endblock %}
+
+{% block content %}
+  <div class="dashboard-heading">
+    <div>
+      <a class="dashboard-back" href="{% url 'dashboard' %}">← Dashboard</a>
+      <p class="dashboard-eyebrow">Content section</p>
+      <h1>{{ title }}</h1>
+    </div>
+    <a class="dashboard-button" href="{% url 'dashboard_create' section=section %}">Add {{ singular }}</a>
+  </div>
+
+  <section class="dashboard-list" aria-label="{{ title }}">
+    {% for item in items %}
+      <article class="dashboard-card">
+        <div>
+          <h2>{{ item }}</h2>
+          {% if item.description %}<p>{{ item.description|truncatewords:24 }}</p>{% endif %}
+        </div>
+        <div class="dashboard-actions">
+          <a href="{% url 'dashboard_edit' section=section pk=item.pk %}">Edit</a>
+          <a class="delete-link" href="{% url 'dashboard_delete' section=section pk=item.pk %}">Delete</a>
+        </div>
+      </article>
+    {% empty %}
+      <div class="dashboard-panel">
+        <p>No {{ title|lower }} yet. Add one to show it on the portfolio.</p>
+      </div>
+    {% endfor %}
+  </section>
+{% endblock %}

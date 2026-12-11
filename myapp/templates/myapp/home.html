@@ -1,0 +1,284 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="{{ profile.full_name }} — {{ profile.role }} portfolio">
+  <title>{{ profile.full_name }} — {{ profile.role }}</title>
+  <script src="{% static 'myapp/js/theme.js' %}?v=lamp-4"></script>
+  <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}?v=lamp-6">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="{{ profile.full_name }}, home">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>{{ profile.brand_name }}</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="primary-navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="{% url 'resume' %}">Resume</a>
+        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Pull lamp to switch to light theme">
+      <svg class="lamp-illustration" viewBox="0 0 160 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="lamp-shade-gradient" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#39485d"></stop>
+              <stop offset="1" stop-color="#172233"></stop>
+            </linearGradient>
+            <linearGradient id="lamp-pull-gradient" x1="0" x2="1">
+              <stop offset="0" stop-color="#a75c1a"></stop>
+              <stop offset=".55" stop-color="#edb14e"></stop>
+              <stop offset="1" stop-color="#b66c20"></stop>
+            </linearGradient>
+          </defs>
+          <path class="lamp-wire" d="M80 0v60"></path>
+          <rect class="lamp-cap" x="62" y="58" width="36" height="19" rx="7"></rect>
+          <path class="lamp-shade" d="M54 76h52l48 72q-74 25-148 0z"></path>
+          <path class="lamp-rim" d="M7 147q73 22 146 0"></path>
+          <ellipse class="lamp-glow" cx="80" cy="158" rx="65" ry="25"></ellipse>
+          <path class="lamp-chain" d="M127 149v82"></path>
+          <path class="lamp-pull" d="m122 232 10 2 4 25q-8 7-16 0z"></path>
+          <circle class="lamp-pull-end" cx="127" cy="263" r="5"></circle>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div class="matrix-rain" aria-hidden="true">
+        <span>ﾊﾐﾋｰｳｼﾅﾓﾉ012</span><span>ﾆｻﾜﾂｵﾘｱｶｷ</span>
+        <span>ﾃｽﾄﾈﾌﾑﾒﾗ012</span><span>ｸﾔﾏﾕﾖﾙﾚﾛ</span>
+        <span>ﾇﾌｱｳｴｵｶｷｸ</span><span>0123456789</span>
+        <span>ﾀﾁﾂﾃﾄﾅﾆﾇﾈ</span><span>ﾊﾋﾌﾍﾎﾏﾐﾑ</span>
+        <span>ﾔﾕﾖﾗﾘﾙﾚﾛﾜ</span><span>1010011010</span>
+        <span>ﾝｦｱｲｳｴｵｶｷ</span><span>ﾐﾋｰｳｼﾅﾓﾉ</span>
+      </div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="dot"></span> {{ profile.availability }}</div>
+        <div class="hero-terminal" aria-label="Terminal status">
+          <div class="hero-terminal-title">{{ profile.terminal_label }}</div>
+          <p><span aria-hidden="true">&gt;</span> {{ profile.terminal_status }} <i aria-hidden="true"></i></p>
+        </div>
+        <h1>{{ profile.hero_name }}<span class="name-accent">{{ profile.hero_domain }}</span><span class="typing-cursor" aria-hidden="true">_</span></h1>
+        <h2 class="role">{{ profile.role }}</h2>
+        <p class="hero-copy">{{ profile.hero_description }}</p>
+        <div class="actions">
+          <a class="button button-outline" href="#projects"><span aria-hidden="true">$</span> ./projects</a>
+          <a class="button button-outline" href="#contact"><span aria-hidden="true">$</span> ./contact</a>
+          <a class="button button-outline" href="#about"><span aria-hidden="true">$</span> ./about</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>MVoc</strong><span>Graduate</span></div>
+          <div><strong>10+</strong><span>Technologies</span></div>
+          <div><strong>3+</strong><span>Projects</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-visual" aria-hidden="true">
+          <div class="about-orbit"></div>
+          <div class="about-avatar">{{ profile.full_name|first|upper }}</div>
+          <span class="about-code-chip">&lt;/&gt;</span>
+          <span class="about-visual-label">{{ profile.role }}</span>
+        </div>
+        <div class="about-content">
+          <div class="section-kicker">{{ profile.about_label }}</div>
+          <h2>{{ profile.about_heading }}</h2>
+          <div class="about-copy">
+            <p>{{ profile.about_text }}</p>
+            {% if profile.about_extra %}<p>{{ profile.about_extra }}</p>{% endif %}
+          </div>
+          <div class="quick-facts">
+            <span><b>⌖</b> {{ profile.location }}</span>
+            <span><b>✳</b> {{ profile.qualification }}</span>
+            <span><b>↗</b> {{ profile.availability }}</span>
+          </div>
+          <div class="about-metrics">
+            <article><strong>{{ skill_count }}</strong><span>Skill groups</span></article>
+            <article><strong>{{ project_count }}</strong><span>Projects</span></article>
+            <article><strong>{{ certifications|length }}</strong><span>Certifications</span></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">{{ profile.skills_label }}</div>
+            <h2>{{ profile.skills_heading }}</h2>
+          </div>
+          <p class="section-note">{{ profile.skills_note }}</p>
+        </div>
+        <div class="skill-grid">
+          {% for skill in skills %}
+            <article><span class="skill-number">{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ skill.name }}</h3><p>{% for item in skill.item_list %}{{ item }}{% if not forloop.last %} · {% endif %}{% endfor %}</p></article>
+          {% empty %}
+            <p class="empty-content">Skills are being updated.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">{{ profile.projects_label }}</div>
+            <h2>{{ profile.projects_heading }}</h2>
+          </div>
+          <p class="section-note">{{ profile.projects_note }}</p>
+        </div>
+        <div class="projects">
+          {% for project in projects %}
+            <article class="project">
+              <div class="project-art {% cycle 'art-one' 'art-three' %}" aria-hidden="true">
+                {% if project.image_url %}
+                  <img class="project-image" src="{{ project.image_url }}" alt="" loading="lazy">
+                {% else %}
+                  <div class="browser"><div class="browser-bar"></div><div class="browser-grid"></div></div>
+                {% endif %}
+              </div>
+              <div class="project-info">
+                <div class="project-title">
+                  {% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noreferrer">{{ project.title }}</a>{% else %}<span>{{ project.title }}</span>{% endif %}
+                  {% if project.url %}<a class="arrow" href="{{ project.url }}" target="_blank" rel="noreferrer" aria-label="Open {{ project.title }}">↗</a>{% endif %}
+                </div>
+                <p>{{ project.description }}</p>
+                <div class="tags">{% for technology in project.technology_list %}<span>{{ technology }}</span>{% endfor %}</div>
+              </div>
+            </article>
+          {% empty %}
+            <p class="empty-content">Projects are being updated.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap career-grid">
+        <div>
+          <div class="section-kicker">{{ profile.experience_label }}</div>
+          <h2>{{ profile.experience_heading }}</h2>
+        </div>
+        <div class="timeline">
+          {% for experience in experiences %}
+            <article>
+              <span class="timeline-year">{{ experience.period }}</span>
+              <div><h3>{{ experience.role }}</h3><p>{{ experience.company }}{% if experience.location %} · {{ experience.location }}{% endif %}</p>{% if experience.description %}<p>{{ experience.description }}</p>{% endif %}</div>
+            </article>
+          {% empty %}
+            <p class="empty-content">Experience details are being updated.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="wrap career-grid">
+        <div>
+          <div class="section-kicker">{{ profile.education_label }}</div>
+          <h2>{{ profile.education_heading }}</h2>
+        </div>
+        <div class="education-grid">
+          {% for education in education_entries %}
+            <article class="education-card">
+              <span class="education-mark">{{ education.qualification|slice:":4" }}</span>
+              <h3>{{ education.qualification }}</h3>
+              {% if education.institution %}<p>{{ education.institution }}</p>{% endif %}
+              {% if education.description %}<p>{{ education.description }}</p>{% endif %}
+              {% if education.period %}<p>{{ education.period }}</p>{% endif %}
+            </article>
+          {% empty %}
+            <p class="empty-content">Education details are being updated.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="certifications">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">{{ profile.certifications_label }}</div>
+            <h2>{{ profile.certifications_heading }}</h2>
+          </div>
+          <p class="section-note">{{ profile.certifications_note }}</p>
+        </div>
+        <div class="certification-list">
+          {% for certification in certifications %}
+            <article class="certification-card">
+              <span class="certificate-icon" aria-hidden="true">◆</span>
+              <div>
+                <h3>{{ certification.name }}</h3>
+                {% if certification.details %}<p>{{ certification.details }}</p>{% endif %}
+                {% if certification.issuer %}<p>{{ certification.issuer }}</p>{% endif %}
+              </div>
+            </article>
+          {% empty %}
+            <p class="empty-content">Certifications are being updated.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap contact">
+        <div>
+          <div class="section-kicker">{{ profile.contact_label }}</div>
+          <h2>{{ profile.contact_heading }}</h2>
+          <p>{{ profile.contact_message }}</p>
+        </div>
+        <a class="button" href="mailto:{{ profile.email }}">Email me <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© {% now "Y" %} {{ profile.full_name }}. {{ profile.footer_note }}</span>
+    <div class="footer-links">
+      {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noreferrer">GitHub</a>{% endif %}
+      {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noreferrer">LinkedIn</a>{% endif %}
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-navigation");
+
+    function closeNavigation() {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      navigation.classList.remove("is-open");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const open = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!open));
+      menuToggle.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
+      navigation.classList.toggle("is-open", !open);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) closeNavigation();
+    });
+  </script>
+</body>
+</html>
